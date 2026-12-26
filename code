@@ -1,0 +1,11 @@
+python3 << 'PY'
+import pathlib
+p=pathlib.Path.home()/"vv.py"; s=p.read_text()
+s=s.replace('<button ontouchstart="jump()">⬆ JUMP</button>',
+'<button id=mute onclick="muted=!muted;this.textContent=muted?\'🔇 MUTED\':\'🔊 SOUND\'">🔊 SOUND</button><button ontouchstart="jump()">⬆ JUMP</button>')
+s=s.replace("let AC;function tone","let AC,muted=false;function tone")
+s=s.replace("function tone(f,d=0.12,type='square',v=0.06,slide=0){\n AC=",
+"function tone(f,d=0.12,type='square',v=0.06,slide=0){if(muted)return;\n AC=")
+p.write_text(s); print("✅ mute button added")
+PY
+velvetvoid
